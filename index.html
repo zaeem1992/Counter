@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Register-Zähler</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0d6efd" />
+
+  <!-- iPhone friendly -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="appbar">
+    <h1 id="title">Register-Zähler</h1>
+    <button id="btnSettings" class="icon-btn" aria-label="Einstellungen">⚙️</button>
+  </header>
+
+  <main id="view" role="main"></main>
+
+  <!-- Bottom Nav -->
+  <nav class="bottomnav" role="navigation" aria-label="Hauptnavigation">
+    <a href="#/register"  id="nav-register">📝<span>Register</span></a>
+    <a href="#/kalender"  id="nav-kalender">📅<span>Kalender</span></a>
+    <a href="#/zaehler"   id="nav-zaehler">#<span>Zähler</span></a>
+    <a href="#/status"    id="nav-status">👤<span>Status</span></a>
+  </nav>
+
+  <!-- Einstellungen Modal -->
+  <dialog id="settings">
+    <form method="dialog" class="card settings">
+      <header class="modal-head">
+        <h2>Einstellungen</h2>
+        <button value="close" class="icon-btn">✖️</button>
+      </header>
+
+      <section>
+        <h3>Produkte & Basisprovision</h3>
+        <p class="small">Namen & Basisprovisionen anpassen. Änderungen gelten ab sofort (retroaktiv).</p>
+        <div id="productEditor" class="table-like"></div>
+        <div class="flex right" style="margin-top:10px">
+          <button type="button" id="btnResetProducts" class="btn ghost">Standardwerte</button>
+          <button type="button" id="btnSaveProducts" class="btn">Speichern</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>Zähler</h3>
+        <p class="small">Setzt nur die Zähler (Aggregat) auf 0. Kunden/Status/Kalender bleiben erhalten.</p>
+        <button type="button" id="btnResetCounters" class="btn secondary">Zähler zurücksetzen</button>
+      </section>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+    }
+  </script>
+</body>
+</html>
